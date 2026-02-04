@@ -5,6 +5,9 @@
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
+[![GitHub stars](https://img.shields.io/github/stars/Amrani-Sohaib/GalaxyImagen.svg)](https://github.com/Amrani-Sohaib/GalaxyImagen/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/Amrani-Sohaib/GalaxyImagen.svg)](https://github.com/Amrani-Sohaib/GalaxyImagen/issues)
+[![GitHub forks](https://img.shields.io/github/forks/Amrani-Sohaib/GalaxyImagen.svg)](https://github.com/Amrani-Sohaib/GalaxyImagen/network)
 
 **Outil Python professionnel pour l'estimation de masse des galaxies via l'analyse de luminosité**
 
@@ -47,15 +50,30 @@
 
 ## 📋 Prérequis
 
-- Python 3.8 ou supérieur
-- pip (gestionnaire de paquets Python)
+### Système d'Exploitation
+- ✅ Windows 10/11
+- ✅ macOS 10.14+
+- ✅ Linux (Ubuntu 18.04+, Debian, Fedora, etc.)
+
+### Python
+- **Version minimale**: Python 3.8
+- **Versions recommandées**: Python 3.9, 3.10, 3.11
+- **Testé avec**: Python 3.8, 3.9, 3.10, 3.11, 3.12, 3.13
+
+### Gestionnaires de Paquets
+- pip (inclus avec Python)
+- Optionnel: conda/miniconda pour environnements isolés
+
+### Espace Disque
+- Minimum: 200 MB (installation + dépendances)
+- Recommandé: 1 GB+ (pour données et rapports)
 
 ## 🚀 Installation
 
 ```bash
-# Cloner le dépôt (ou télécharger les fichiers)
-git clone <votre-repo>
-cd new-project
+# Cloner le dépôt
+git clone https://github.com/Amrani-Sohaib/GalaxyImagen.git
+cd GalaxyImagen
 
 # Installer les dépendances
 pip install -r requirements.txt
@@ -380,6 +398,41 @@ pip install astropy --upgrade
 pip install plotly kaleido --upgrade
 ```
 
+## ❓ FAQ (Questions Fréquentes)
+
+**Q: Quels formats d'image sont supportés?**  
+A: FITS (astronomique), JPEG, PNG. Les fichiers FITS conservent les métadonnées astronomiques.
+
+**Q: Puis-je analyser mes propres images de galaxies?**  
+A: Oui! Utilisez l'option 3 du menu interactif ou chargez directement avec `load_galaxy_image()`.
+
+**Q: Les estimations de masse sont-elles précises?**  
+A: Les estimations sont basées sur des méthodes standard (M/L ratios). L'incertitude typique est de ±30-50% selon la qualité des données.
+
+**Q: Puis-je utiliser ce projet pour des publications scientifiques?**  
+A: Oui! N'oubliez pas de citer le projet (voir section Citation) et de valider les résultats de manière indépendante.
+
+**Q: Le projet fonctionne-t-il avec des images couleur?**  
+A: Oui, mais elles seront converties en niveaux de gris pour l'analyse photométrique.
+
+**Q: Comment choisir le bon type de galaxie?**  
+A: Les types disponibles sont: `spiral_blue`, `spiral_red`, `elliptical`, `irregular`. Si incertain, utilisez `spiral_blue` comme valeur par défaut.
+
+## 🧪 Tests
+
+Pour exécuter les tests (si disponibles):
+
+```bash
+# Installation des dépendances de test
+pip install pytest pytest-cov
+
+# Exécution des tests
+pytest tests/ -v
+
+# Avec couverture de code
+pytest tests/ --cov=src --cov-report=html
+```
+
 ## 📖 Références
 
 ### Publications Scientifiques
@@ -393,17 +446,73 @@ pip install plotly kaleido --upgrade
 - **HST** - Hubble Space Telescope
 - **ESA Gaia** - Photométrie stellaire précise
 
-## 📝 Licence
+## �️ Roadmap
+
+### Version 2.1 (À venir)
+- [ ] Support des formats d'image supplémentaires (TIFF, BMP)
+- [ ] Estimation de l'âge des populations stellaires
+- [ ] Détection automatique du type de galaxie
+- [ ] API REST pour analyse à distance
+
+### Version 3.0 (Futur)
+- [ ] Machine Learning pour classification automatique
+- [ ] Support multi-longueur d'onde (UV, IR)
+- [ ] Interface graphique (GUI) avec PyQt
+- [ ] Base de données intégrée pour stocker les résultats
+- [ ] Support de traitement parallèle (multiprocessing)
+
+## 📖 Citation
+
+Si vous utilisez ce projet dans vos recherches, veuillez le citer comme suit:
+
+```bibtex
+@software{galaxyimagen2026,
+  author = {Amrani, Sohaib},
+  title = {GalaxyImagen: Professional Galaxy Mass Analysis Tool},
+  year = {2026},
+  url = {https://github.com/Amrani-Sohaib/GalaxyImagen}
+}
+```
+
+## 👥 Auteurs
+
+**Sohaib Amrani** - *Développeur principal* - [@Amrani-Sohaib](https://github.com/Amrani-Sohaib)
+
+## 🙏 Remerciements
+
+- La communauté Astropy pour leurs excellents outils
+- Les contributeurs de matplotlib, plotly et seaborn
+- La communauté astronomique open-source
+
+## �📝 Licence
 
 Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
 
 ## 👨‍💻 Contribution
 
-Les contributions sont les bienvenues! N'hésitez pas à:
-- 🐛 Signaler des bugs
-- 💡 Proposer de nouvelles fonctionnalités
-- 📖 Améliorer la documentation
-- 🔧 Soumettre des pull requests
+Les contributions sont les bienvenues! Pour contribuer:
+
+1. **Fork** le projet
+2. Créez votre branche de fonctionnalité (`git checkout -b feature/AmazingFeature`)
+3. Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrez une **Pull Request**
+
+### Guidelines de Contribution
+
+- Suivez le style de code existant
+- Ajoutez des tests pour les nouvelles fonctionnalités
+- Mettez à jour la documentation si nécessaire
+- Assurez-vous que tous les tests passent avant de soumettre
+- Décrivez clairement les changements dans votre PR
+
+### Types de Contributions
+
+- 🐛 **Bug reports** - Signalez les problèmes trouvés
+- 💡 **Feature requests** - Proposez de nouvelles idées
+- 📖 **Documentation** - Améliorez ou corrigez la doc
+- 🔧 **Code** - Soumettez des corrections ou nouvelles fonctionnalités
+- 🎨 **Design** - Améliorez l'interface utilisateur
 
 ## 📧 Contact
 
