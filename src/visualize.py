@@ -18,13 +18,14 @@ sns.set_theme(style="darkgrid", palette="muted")
 plt.style.use('seaborn-v0_8-darkgrid')
 
 
-def plot_galaxy_image(image, title="Image de la galaxie", cmap='gray', log_scale=False, 
+def plot_galaxy_image(image, center=None, title="Image de la galaxie", cmap='gray', log_scale=False, 
                      interactive=False, save_path=None):
     """
     Affiche l'image de la galaxie avec style professionnel
     
     Args:
         image (ndarray): Image à afficher
+        center (tuple): Centre optionnel de la galaxie (y, x) pour marquer
         title (str): Titre du graphique
         cmap (str): Colormap
         log_scale (bool): Utiliser échelle logarithmique
@@ -45,6 +46,17 @@ def plot_galaxy_image(image, title="Image de la galaxie", cmap='gray', log_scale
             colorscale='Greys_r' if cmap == 'gray' else 'Viridis',
             colorbar=dict(title=colorbar_title)
         ))
+        
+        # Ajouter marqueur du centre si fourni
+        if center is not None:
+            fig.add_trace(go.Scatter(
+                x=[center[1]],
+                y=[center[0]],
+                mode='markers',
+                marker=dict(size=15, symbol='x', color='red', line=dict(width=2)),
+                name='Centre',
+                showlegend=True
+            ))
         
         fig.update_layout(
             title=dict(text=title, font=dict(size=18, family="Arial Black")),
@@ -67,6 +79,11 @@ def plot_galaxy_image(image, title="Image de la galaxie", cmap='gray', log_scale
             im = ax.imshow(image, cmap=cmap, norm=LogNorm(vmin=image[image > 0].min()))
         else:
             im = ax.imshow(image, cmap=cmap)
+        
+        # Ajouter marqueur du centre si fourni
+        if center is not None:
+            ax.plot(center[1], center[0], 'r+', markersize=20, markeredgewidth=2, label='Centre')
+            ax.legend()
         
         ax.set_title(title, fontsize=16, fontweight='bold', pad=20)
         ax.set_xlabel('X (pixels)', fontsize=12, fontweight='bold')
@@ -151,7 +168,7 @@ def plot_luminosity_profile(radii, surface_brightness, fit_results=None,
             r_fine = np.linspace(radii.min(), radii.max(), 200)
             
             if 'exponential' in fit_results and 'error' not in fit_results['exponential']:
-                from luminosity_profile import exponential_profile
+                from src.luminosity_profile import exponential_profile
                 exp_params = fit_results['exponential']
                 y_exp = exponential_profile(r_fine, exp_params['I_0'], exp_params['r_d'])
                 fig.add_trace(go.Scatter(
@@ -163,7 +180,7 @@ def plot_luminosity_profile(radii, surface_brightness, fit_results=None,
                 ))
             
             if 'sersic' in fit_results and 'error' not in fit_results['sersic']:
-                from luminosity_profile import sersic_profile
+                from src.luminosity_profile import sersic_profile
                 sersic_params = fit_results['sersic']
                 y_sersic = sersic_profile(r_fine, sersic_params['I_e'], 
                                          sersic_params['r_e'], sersic_params['n'])
@@ -205,7 +222,7 @@ def plot_luminosity_profile(radii, surface_brightness, fit_results=None,
             r_fine = np.linspace(radii.min(), radii.max(), 200)
             
             if 'exponential' in fit_results and 'error' not in fit_results['exponential']:
-                from luminosity_profile import exponential_profile
+                from src.luminosity_profile import exponential_profile
                 exp_params = fit_results['exponential']
                 y_exp = exponential_profile(r_fine, exp_params['I_0'], exp_params['r_d'])
                 ax.plot(r_fine, y_exp, '-', color='#A23B72',
@@ -213,7 +230,7 @@ def plot_luminosity_profile(radii, surface_brightness, fit_results=None,
                        linewidth=3, alpha=0.9)
             
             if 'sersic' in fit_results and 'error' not in fit_results['sersic']:
-                from luminosity_profile import sersic_profile
+                from src.luminosity_profile import sersic_profile
                 sersic_params = fit_results['sersic']
                 y_sersic = sersic_profile(r_fine, sersic_params['I_e'], 
                                          sersic_params['r_e'], sersic_params['n'])
@@ -424,7 +441,7 @@ def create_analysis_report(image, mass_results, radii=None,
                 markeredgewidth=1, alpha=0.8)
         
         if fit_results and 'sersic' in fit_results:
-            from luminosity_profile import sersic_profile
+            from src.luminosity_profile import sersic_profile
             r_fine = np.linspace(radii.min(), radii.max(), 200)
             sersic_params = fit_results['sersic']
             if 'error' not in sersic_params:
@@ -448,23 +465,23 @@ def create_analysis_report(image, mass_results, radii=None,
 │   RÉSULTATS DE L'ANALYSE            │
 └─────────────────────────────────────┘
 
-📊 Luminosité:
+Luminosité:
    {mass_results['luminosity']:.2e} L☉
 
-⚖️  Ratio M/L:
+Ratio M/L:
    {mass_results['ml_ratio']:.2f}
 
-⭐ Masse stellaire:
+Masse stellaire:
    {mass_results['stellar_mass']:.2e} M☉
    ({np.log10(mass_results['stellar_mass']):.2f} log₁₀ M☉)
 
-🌑 Matière noire:
+Matière noire:
    {mass_results['dark_matter_mass']:.2e} M☉
 
-🌌 Masse totale:
+Masse totale:
    {mass_results['total_mass']:.2e} M☉
    
-💫 % Matière noire:
+% Matière noire:
    {100 * mass_results['dark_matter_mass'] / mass_results['total_mass']:.1f}%
     """
     
@@ -554,7 +571,7 @@ def create_interactive_dashboard(image, mass_results, radii=None,
         ), row=2, col=1)
         
         if fit_results and 'sersic' in fit_results:
-            from luminosity_profile import sersic_profile
+            from src.luminosity_profile import sersic_profile
             sersic_params = fit_results['sersic']
             if 'error' not in sersic_params:
                 r_fine = np.linspace(radii.min(), radii.max(), 200)
@@ -619,7 +636,14 @@ def create_interactive_dashboard(image, mass_results, radii=None,
     
     # Sauvegarder et afficher
     fig.write_html(save_path)
-    print(f"✨ Tableau de bord interactif créé: {save_path}")
+    print(f"Tableau de bord interactif créé: {save_path}")
     fig.show()
     
     return save_path
+
+
+# Fonctions wrapper pour compatibilité avec le script d'exemple
+def plot_mass_distribution(mass_results, interactive=False, save_path=None):
+    """Alias pour plot_mass_results pour compatibilité"""
+    return plot_mass_results(mass_results, interactive=interactive, save_path=save_path)
+

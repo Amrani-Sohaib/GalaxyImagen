@@ -24,7 +24,7 @@ class GalaxyAnalysisCLI:
         
     def print_header(self):
         """Affiche un en-tête élégant"""
-        title = Text("🌌 GALAXY MASS ANALYZER 🌌", style="bold cyan", justify="center")
+        title = Text("GALAXY MASS ANALYZER", style="bold cyan", justify="center")
         subtitle = Text("Estimation de masse via analyse de luminosité", style="italic dim", justify="center")
         
         panel = Panel(
@@ -49,9 +49,9 @@ class GalaxyAnalysisCLI:
         
         icons = {
             "info": "▶",
-            "success": "✓",
-            "warning": "⚠",
-            "error": "✗"
+            "success": "[✓]",
+            "warning": "[!]",
+            "error": "[X]"
         }
         
         color = colors.get(status, "white")
@@ -66,7 +66,7 @@ class GalaxyAnalysisCLI:
     
     def print_success(self, message):
         """Affiche un message de succès"""
-        self.console.print(f"  [green]✓[/] {message}")
+        self.console.print(f"  [green][✓][/] {message}")
     
     def print_warning(self, message):
         """Affiche un avertissement"""
@@ -74,12 +74,12 @@ class GalaxyAnalysisCLI:
     
     def print_error(self, message):
         """Affiche une erreur"""
-        self.console.print(f"  [red]✗[/] {message}")
+        self.console.print(f"  [red][X][/] {message}")
     
     def create_results_table(self, mass_results):
         """Crée un tableau élégant des résultats"""
         table = Table(
-            title="📊 RÉSULTATS DE L'ANALYSE",
+            title="RÉSULTATS DE L'ANALYSE",
             show_header=True,
             header_style="bold magenta",
             border_style="bright_blue",

@@ -7,41 +7,41 @@ et ce projet respecte le [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ## [2.0.0] - 2026-02-04
 
-### 🎉 Version Initiale
+###  Version Initiale
 
 #### Ajouté
-- ✨ Interface CLI élégante avec Rich (couleurs, tableaux, barres de progression)
-- 📊 Visualisations interactives avec Plotly et Seaborn
-- 📄 Générateur de rapports HTML professionnels
-- 🎯 Menu interactif pour une utilisation intuitive
-- 🔧 Module de chargement d'images (FITS, JPG, PNG)
-- 📸 Analyse photométrique complète
+-  Interface CLI élégante avec Rich (couleurs, tableaux, barres de progression)
+-  Visualisations interactives avec Plotly et Seaborn
+-  Générateur de rapports HTML professionnels
+-  Menu interactif pour une utilisation intuitive
+-  Module de chargement d'images (FITS, JPG, PNG)
+-  Analyse photométrique complète
   - Détection automatique du centre de galaxie
   - Calcul du flux total
   - Conversion flux → luminosité
   - Profils de luminosité radiaux
-- ⚖️ Estimateur de masse stellaire
+-  Estimateur de masse stellaire
   - Support de multiples types de galaxies
   - Ratios M/L configurables
   - Estimation de la matière noire
-- 📈 Analyseur de profils de luminosité
+-  Analyseur de profils de luminosité
   - Ajustement Sérsic
   - Profil exponentiel
   - Profil de de Vaucouleurs
-- 🎨 Système de visualisation complet
+-  Système de visualisation complet
   - Mode statique (matplotlib)
   - Mode interactif (plotly)
   - Tableaux de bord HTML
-- 📝 Génération de rapports HTML élégants
-- 📓 Notebook Jupyter d'exemple
-- 🧮 Script d'exemple complet avec menu
+-  Génération de rapports HTML élégants
+-  Notebook Jupyter d'exemple
+-  Script d'exemple complet avec menu
 
 #### Documentation
-- 📖 README complet en français
-- 🔬 Documentation des méthodes scientifiques
-- 💡 Exemples d'utilisation multiples
-- 🛠️ Guide de dépannage
-- 📚 Références bibliographiques
+-  README complet en français
+-  Documentation des méthodes scientifiques
+-  Exemples d'utilisation multiples
+-  Guide de dépannage
+-  Références bibliographiques
 
 #### Fonctionnalités Scientifiques
 - Calcul de magnitude absolue et apparente
@@ -51,10 +51,10 @@ et ce projet respecte le [Versioning Sémantique](https://semver.org/lang/fr/).
 - Profils de brillance de surface
 
 ### Types de Galaxies Supportés
-- 🌀 Spirale bleue (M/L = 2.0)
-- 🌀 Spirale rouge (M/L = 3.5)
+-  Spirale bleue (M/L = 2.0)
+-  Spirale rouge (M/L = 3.5)
 - ⭕ Elliptique (M/L = 5.0)
-- 💫 Irrégulière (M/L = 1.5)
+-  Irrégulière (M/L = 1.5)
 
 ### Dépendances
 - numpy >= 1.20.0
@@ -98,10 +98,10 @@ Cette version initiale représente un outil complet et professionnel pour l'anal
 - **Méthodologie scientifique rigoureuse**: Basée sur des publications peer-reviewed
 
 Le projet est prêt pour:
-- ✅ Recherche astronomique professionnelle
-- ✅ Enseignement universitaire
-- ✅ Projets d'étudiants
-- ✅ Analyse de données de surveys (SDSS, HST, etc.)
+-  Recherche astronomique professionnelle
+-  Enseignement universitaire
+-  Projets d'étudiants
+-  Analyse de données de surveys (SDSS, HST, etc.)
 
 ---
 

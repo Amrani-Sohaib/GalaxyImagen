@@ -72,7 +72,7 @@ class GalaxyPhotometry:
         Returns:
             float: Flux dans l'ouverture
         """
-        from image_loader import create_circular_mask
+        from src.image_loader import create_circular_mask
         
         mask = create_circular_mask(self.image.shape, center, radius)
         flux = self.calculate_total_flux(mask)
@@ -195,3 +195,102 @@ class GalaxyPhotometry:
                 r_max = r_test
         
         return (r_min + r_max) / 2
+
+
+# Fonctions wrapper pour faciliter l'utilisation
+def find_galaxy_center(image):
+    """
+    Trouve le centre de la galaxie (wrapper de commodité)
+    
+    Args:
+        image (ndarray): Image de la galaxie
+        
+    Returns:
+        tuple: (y, x) position du centre
+    """
+    smoothed = ndimage.gaussian_filter(image, sigma=2)
+    center = np.unravel_index(np.argmax(smoothed), smoothed.shape)
+    return center
+
+
+def calculate_total_flux(image, center=None, mask=None):
+    """
+    Calcule le flux total de la galaxie (wrapper de commodité)
+    
+    Args:
+        image (ndarray): Image de la galaxie
+        center (tuple): Centre de la galaxie (optionnel, non utilisé pour flux total)
+        mask (ndarray): Masque optionnel
+        
+    Returns:
+        float: Flux total
+    """
+    if mask is not None:
+        return np.sum(image[mask])
+    return np.sum(image[image > 0])  # Somme des pixels positifs
+
+
+def calculate_luminosity(flux, distance_mpc, pixel_scale=0.396, zero_point=25.0):
+    """
+    Calcule la luminosité à partir du flux (wrapper de commodité)
+    
+    Args:
+        flux (float): Flux total mesuré
+        distance_mpc (float): Distance en mégaparsecs
+        pixel_scale (float): Échelle en arcsec/pixel
+        zero_point (float): Point zéro photométrique
+        
+    Returns:
+        float: Luminosité en unités solaires (L☉)
+    """
+    sun_abs_mag = 4.83
+    
+    # Flux vers magnitude apparente
+    if flux <= 0:
+        return 0.0
+    
+    app_mag = -2.5 * np.log10(flux) + zero_point
+    
+    # Module de distance
+    distance_modulus = 5 * np.log10(distance_mpc * 1e6) - 5
+    abs_mag = app_mag - distance_modulus
+    
+    # Luminosité en unités solaires
+    luminosity_solar = 10 ** ((sun_abs_mag - abs_mag) / 2.5)
+    
+    return luminosity_solar
+
+
+def calculate_surface_brightness_profile(image, center, max_radius=None, n_bins=50):
+    """
+    Calcule le profil de brillance de surface radial (wrapper de commodité)
+    
+    Args:
+        image (ndarray): Image de la galaxie
+        center (tuple): Centre de la galaxie (y, x)
+        max_radius (float): Rayon maximum en pixels
+        n_bins (int): Nombre de bins radiaux
+        
+    Returns:
+        tuple: (radii, surface_brightness)
+    """
+    if max_radius is None:
+        max_radius = min(image.shape) / 2
+    
+    # Créer grille de distances
+    Y, X = np.ogrid[:image.shape[0], :image.shape[1]]
+    distances = np.sqrt((X - center[1])**2 + (Y - center[0])**2)
+    
+    # Bins radiaux
+    radii = np.linspace(0, max_radius, n_bins)
+    surface_brightness = np.zeros(n_bins - 1)
+    
+    for i in range(len(radii) - 1):
+        mask = (distances >= radii[i]) & (distances < radii[i + 1])
+        if np.any(mask):
+            surface_brightness[i] = np.mean(image[mask])
+    
+    # Rayons au centre des bins
+    radii_center = (radii[:-1] + radii[1:]) / 2
+    
+    return radii_center, surface_brightness

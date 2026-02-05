@@ -149,3 +149,65 @@ def preprocess_image(image, subtract_bg=True, normalize=False):
             image_proc = (image_proc - img_min) / (img_max - img_min)
     
     return image_proc
+
+
+def generate_synthetic_galaxy(size=200, galaxy_type='spiral', noise_level=0.05):
+    """
+    Génère une image synthétique de galaxie pour les tests
+    
+    Args:
+        size (int): Taille de l'image (pixels)
+        galaxy_type (str): Type de galaxie ('spiral' ou 'elliptical')
+        noise_level (float): Niveau de bruit (0-1)
+        
+    Returns:
+        ndarray: Image synthétique de galaxie
+    """
+    # Créer une grille de coordonnées
+    y, x = np.ogrid[:size, :size]
+    center_y, center_x = size // 2, size // 2
+    
+    # Distance au centre
+    r = np.sqrt((x - center_x)**2 + (y - center_y)**2)
+    
+    if galaxy_type == 'spiral':
+        # Profil exponentiel pour les spirales
+        scale_length = size / 8
+        intensity = np.exp(-r / scale_length)
+        
+        # Ajouter des bras spiraux
+        theta = np.arctan2(y - center_y, x - center_x)
+        spiral_pattern = 0.3 * np.sin(2 * theta + r / 10) + 0.7
+        intensity *= spiral_pattern
+        
+    elif galaxy_type == 'elliptical':
+        # Profil de Sérsic n=4 (de Vaucouleurs) pour elliptiques
+        r_eff = size / 6
+        b_n = 7.67  # pour n=4
+        intensity = np.exp(-b_n * ((r / r_eff)**(1/4) - 1))
+        
+        # Ajouter une ellipticité
+        ellipticity = 0.7
+        r_elliptical = np.sqrt((x - center_x)**2 + ((y - center_y) / ellipticity)**2)
+        intensity = np.exp(-b_n * ((r_elliptical / r_eff)**(1/4) - 1))
+    
+    else:
+        raise ValueError(f"Type de galaxie inconnu: {galaxy_type}")
+    
+    # Normaliser
+    intensity = intensity / intensity.max()
+    
+    # Ajouter un fond de ciel
+    sky_level = 0.1
+    intensity += sky_level
+    
+    # Ajouter du bruit
+    if noise_level > 0:
+        noise = np.random.normal(0, noise_level, intensity.shape)
+        intensity += noise
+        intensity = np.clip(intensity, 0, None)
+    
+    # Mettre à l'échelle pour simuler des counts
+    intensity *= 1000
+    
+    return intensity

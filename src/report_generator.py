@@ -301,7 +301,7 @@ class GalaxyReportGenerator:
         
         content = f"""
         <div class="header">
-            <h1>🌌 Rapport d'Analyse de Galaxie</h1>
+            <h1>Rapport d'Analyse de Galaxie</h1>
             <p>{galaxy_name}</p>
             <p style="font-size: 0.9em; margin-top: 10px;">Généré le {timestamp}</p>
         </div>
@@ -317,26 +317,26 @@ class GalaxyReportGenerator:
             
             <!-- Statistiques principales -->
             <div class="section">
-                <h2>📊 Statistiques Principales</h2>
+                <h2>Statistiques Principales</h2>
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <h3>⭐ Luminosité</h3>
+                        <h3>Luminosité</h3>
                         <p>{mass_results['luminosity']:.2e} <span class="unit">L☉</span></p>
                     </div>
                     <div class="stat-card">
-                        <h3>⚖️ Ratio M/L</h3>
+                        <h3>Ratio M/L</h3>
                         <p>{mass_results['ml_ratio']:.2f}</p>
                     </div>
                     <div class="stat-card">
-                        <h3>💫 Masse Stellaire</h3>
+                        <h3>Masse Stellaire</h3>
                         <p>{mass_results['stellar_mass']:.2e} <span class="unit">M☉</span></p>
                     </div>
                     <div class="stat-card">
-                        <h3>🌑 Matière Noire</h3>
+                        <h3>Matière Noire</h3>
                         <p>{mass_results['dark_matter_mass']:.2e} <span class="unit">M☉</span></p>
                     </div>
                     <div class="stat-card">
-                        <h3>🌌 Masse Totale</h3>
+                        <h3>Masse Totale</h3>
                         <p>{mass_results['total_mass']:.2e} <span class="unit">M☉</span></p>
                     </div>
                     <div class="stat-card">

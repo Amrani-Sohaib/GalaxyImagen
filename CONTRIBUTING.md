@@ -1,6 +1,6 @@
 # Guide de Contribution à GalaxyImagen
 
-Merci de votre intérêt pour contribuer à GalaxyImagen ! 🌌
+Merci de votre intérêt pour contribuer à GalaxyImagen ! 
 
 ## Code de Conduite
 
@@ -8,7 +8,7 @@ En participant à ce projet, vous vous engagez à maintenir un environnement res
 
 ## Comment Contribuer
 
-### Signaler des Bugs 🐛
+### Signaler des Bugs 
 
 Si vous trouvez un bug:
 
@@ -21,7 +21,7 @@ Si vous trouvez un bug:
    - Les messages d'erreur complets si applicable
    - Des captures d'écran si pertinent
 
-### Proposer des Fonctionnalités 💡
+### Proposer des Fonctionnalités 
 
 Pour suggérer une nouvelle fonctionnalité:
 
@@ -32,7 +32,7 @@ Pour suggérer une nouvelle fonctionnalité:
    - Des alternatives que vous avez envisagées
    - Des exemples d'utilisation
 
-### Soumettre des Pull Requests 🔧
+### Soumettre des Pull Requests 
 
 1. **Fork** le dépôt
 2. **Clonez** votre fork localement:
@@ -86,7 +86,7 @@ def calculate_luminosity(flux: float, distance_mpc: float) -> float:
         distance_mpc: Distance en mégaparsecs
         
     Returns:
-        Luminosité en unités solaires (L☉)
+        Luminosité en unités solaires (L)
         
     Raises:
         ValueError: Si flux ou distance sont négatifs
@@ -140,30 +140,30 @@ GalaxyImagen/
 
 Toutes les Pull Requests seront reviewées par les mainteneurs. Nous vérifierons:
 
-- ✅ La qualité et la clarté du code
-- ✅ Le respect des conventions
-- ✅ La présence de tests appropriés
-- ✅ La mise à jour de la documentation
-- ✅ L'absence de régression
+-  La qualité et la clarté du code
+-  Le respect des conventions
+-  La présence de tests appropriés
+-  La mise à jour de la documentation
+-  L'absence de régression
 
 ## Priorités de Contribution
 
 Voici quelques domaines où nous accueillons particulièrement les contributions:
 
 ### Haute Priorité
-- ⭐ Tests unitaires et d'intégration
-- ⭐ Amélioration de la documentation
-- ⭐ Correction de bugs
+- * Tests unitaires et d'intégration
+- * Amélioration de la documentation
+- * Correction de bugs
 
 ### Moyenne Priorité
-- 🔸 Support de nouveaux formats d'image
-- 🔸 Optimisation des performances
-- 🔸 Nouvelles visualisations
+-  Support de nouveaux formats d'image
+-  Optimisation des performances
+-  Nouvelles visualisations
 
 ### Basse Priorité
-- 🔹 Interface graphique (GUI)
-- 🔹 Support multi-langue
-- 🔹 Intégration avec des services web
+-  Interface graphique (GUI)
+-  Support multi-langue
+-  Intégration avec des services web
 
 ## Questions ?
 
@@ -179,4 +179,4 @@ En contribuant, vous acceptez que vos contributions soient sous licence MIT, com
 
 ---
 
-Merci de contribuer à GalaxyImagen ! 🙏✨
+Merci de contribuer à GalaxyImagen ! 

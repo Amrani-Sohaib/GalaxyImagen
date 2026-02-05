@@ -32,7 +32,7 @@ class GalaxyMassEstimator:
             pixel_scale (float): Échelle en arcsec/pixel
             galaxy_type (str): Type de galaxie (voir ML_RATIOS)
         """
-        from photometry import GalaxyPhotometry
+        from src.photometry import GalaxyPhotometry
         
         self.photometry = GalaxyPhotometry(image, distance_mpc, pixel_scale)
         self.galaxy_type = galaxy_type
